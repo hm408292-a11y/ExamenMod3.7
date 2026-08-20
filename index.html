@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStudent - Laptops Universitarias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- TUS ESTILOS ORIGINALES (SIN CAMBIOS) --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f8f9fa; color: #333; }
+        .container { max-width: 900px; margin: 40px auto; background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+        
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #eee; background: #fff; }
+        .logo { font-size: 24px; font-weight: 700; color: #2c3e50; }
+        .logo span { color: #25D366; }
+        nav a { margin-left: 20px; text-decoration: none; color: #666; font-weight: 500; font-size: 14px; }
+        
+        /* Hero Section */
+        .hero { display: flex; flex-wrap: wrap; padding: 50px 40px; background: #fdfdfd; align-items: center; gap: 30px; }
+        .hero-content { flex: 1; min-width: 300px; }
+        .hero-content h1 { font-size: 36px; color: #2c3e50; margin: 10px 0; line-height: 1.2; }
+        .hero-content p { color: #7f8c8d; font-size: 16px; margin-bottom: 25px; line-height: 1.5; }
+        
+        /* WhatsApp Button */
+        .btn-whatsapp { display: inline-flex; align-items: center; background: #25D366; color: white; padding: 15px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 6px rgba(37, 211, 102, 0.3); }
+        .btn-whatsapp i { margin-right: 10px; font-size: 20px; }
+        .btn-whatsapp:hover { background: #128C7E; transform: scale(1.05); }
+        
+        /* Hero Image */
+        .hero-image-container { flex: 1; min-width: 250px; text-align: center; background: #eef2f5; padding: 20px; border-radius: 10px; border: 2px dashed #ccc; }
+        .hero-image-container img { max-width: 100%; height: auto; border-radius: 6px; }
+        
+        /* Testimonials */
+        .testimonials { padding: 40px 30px; background: #fff; }
+        .testimonial-box { background: #f8f9fa; padding: 20px; margin-bottom: 15px; border-radius: 8px; border-left: 5px solid #25D366; font-style: italic; }
+        .testimonial-box strong { display: block; margin-top: 10px; font-style: normal; color: #2c3e50; }
+        
+        /* Offer & Form section background */
+        .offer-section { padding: 40px 30px; background: #ffefb0; text-align: center; }
+        
+        footer { text-align: center; padding: 15px; background: #2c3e50; color: #fff; font-size: 12px; }
+        @media (max-width: 700px) { .hero { flex-direction: column; } }
+
+
+        /* =========================================================
+           NUEVAS SECCIONES (MANTENIENDO TUS COLORES Y ESTILOS GENERALES)
+           ========================================================= */
+        
+        /* 1. Propuesta de Valor */
+        .value-prop {
+            background-color: #ffefb0;
+            padding: 40px 30px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .value-prop h4 {
+            color: #2c3e50;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .value-prop h3 {
+            color: #2c3e50;
+            font-size: 22px;
+            font-weight: 700;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        /* 2. Tarjeta de la Oferta (20%) */
+        .offer-card-15 {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px 20px;
+            margin: 0 auto;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .offer-label-15 {
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .offer-card-15 h4 {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .offer-card-15 p {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin: 0 0 15px 0;
+            line-height: 1.5;
+        }
+        .offer-badge-15 {
+            display: inline-block;
+            background-color: #ffefb0;
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .offer-number-15 { margin-top: 10px; display: flex; flex-direction: column; align-items: center; }
+        .offer-number-15 span:first-child {
+            font-size: 42px;
+            font-weight: 800;
+            color: #25D366;
+            line-height: 1;
+        }
+        .offer-number-15 span:last-child {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* 3. Sección CTA y Chat Simulado */
+        .cta-chat-section {
+            text-align: center;
+            padding: 50px 30px;
+            background: #f1f8ff;
+        }
+        .cta-chat-section h3 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+        .cta-chat-section p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .chat-mockup {
+            background: #e2e8f0;
+            border-radius: 16px;
+            max-width: 450px;
+            margin: 0 auto 30px;
+            padding: 0 16px 16px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .chat-header {
+            background-color: #25D366;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 12px 12px 0 0;
+            margin: 0 -16px 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chat-dot {
+            width: 10px;
+            height: 10px;
+            background: #1b8044;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .chat-bubble {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            max-width: 85%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .chat-bubble.white { background-color: #fff; color: #333; }
+        .chat-bubble.green { background-color: #dcfce7; color: #333; margin-left: auto; }
+        .cta-chat-btn { margin-top: 10px; }
+
+        /* =========================================================
+           NUEVA SECCIÓN DE BENEFICIOS (Fondo oscuro, tarjetas negras y borde punteado)
+           ========================================================= */
+        .benefits-section-v2 {
+            padding: 60px 30px;
+            background-color: #141519; /* Fondo oscuro tal cual la foto */
+            text-align: center;
+        }
+        .benefits-section-v2 h2 {
+            color: #ffffff;
+            font-size: 28px;
+            margin: 0 0 5px 0;
+        }
+        .benefits-section-v2 .subtitle {
+            color: #9ca3af;
+            font-size: 16px;
+            margin: 0 0 40px 0;
+        }
+        .benefits-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .benefit-card-v2 {
+            background-color: #1c1e24; /* Fondo de la tarjeta en la foto */
+            border: 1px dashed #475569; /* Borde punteado gris */
+            border-radius: 12px;
+            padding: 20px 18px;
+        }
+        .benefit-card-v2 .bnf-tag {
+            font-size: 11px;
+            color: #9ca3af;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .benefit-card-v2 h4 {
+            font-size: 17px;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .benefit-card-v2 p {
+            font-size: 14px;
+            color: #9ca3af;
+            margin: 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. Encabezado -->
+        <header>
+            <div class="logo">Tech<span>Student</span></div>
+            <nav>
+                <a href="#">Inicio</a>
+                <a href="#">Promociones</a>
+                <a href="#">Contacto</a>
+            </nav>
+        </header>
+
+        <!-- 2. Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>La laptop perfecta para tu vida universitaria te está esperando.</h1>
+                <p>Potencia, durabilidad y precio de estudiante para que triunfes en tus clases, prácticas y proyectos.</p>
+                
+                <a href="https://wa.me/50374405490" class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> ¡Contáctanos y recibe un descuento!
+                </a>
+            </div>
+            <div class="hero-image-container">
+                <p style="color:#888; font-size:12px; margin-bottom:10px;">IMAGEN DE LAPTOP AQUÍ</p>
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400" alt="Laptop de estudiante">
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN DE PROPUESTA DE VALOR -->
+        <section class="value-prop">
+            <h4>PROPUESTA DE VALOR</h4>
+            <h3>Equipo confiable para tu exigencia académica: rendimiento rápido, portabilidad y soporte para que llegues lejos en tu carrera.</h3>
+        </section>
+
+        <!-- 4. NUEVOS BENEFICIOS CON LAS PALABRAS CAMBIADAS -->
+        <section class="benefits-section-v2">
+            <h2>Ventajas de elegir TechStudent</h2>
+            <p class="subtitle">Todo lo que necesitas para rendir al máximo en la universidad.</p>
+            
+            <div class="benefits-grid-v2">
+                <div class="benefit-card-v2">
+                    <span class="bnf-tag">TEC · 01</span>
+                    <h4>Ahorro universitario</h4>
+                    <p>Obtén descuentos exclusivos presentando tu matrícula o carné.</p>
+                </div>
+                <div class="benefit-card-v2">
+                    <span class="bnf-tag">TEC · 02</span>
+                    <h4>Cobertura total</h4>
+                    <p>Garantía extendida de 12 meses y asistencia técnica prioritaria.</p>
+                </div>
+                <div class="benefit-card-v2">
+                    <span class="bnf-tag">TEC · 03</span>
+                    <h4>Entrega express</h4>
+                    <p>Llegamos a todo el territorio nacional en menos de 48 horas.</p>
+                </div>
+                <div class="benefit-card-v2">
+                    <span class="bnf-tag">TEC · 04</span>
+                    <h4>Facilidades de pago</h4>
+                    <p>Hasta 6 cuotas fijas sin recargo para que no te preocupes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Testimonios -->
+        <section class="testimonials">
+            <h2 style="text-align:center;">Lo que dicen nuestros estudiantes</h2>
+            <div class="testimonial-box">
+                "¡Excelente compra! La laptop es súper rápida para mis programas de diseño 3D y la atención fue muy amable. Recomiendo 100% TechStudent."
+                <strong>Carlos M., Estudiante de Arquitectura.</strong>
+            </div>
+            <div class="testimonial-box">
+                "Me ayudaron a escoger el modelo perfecto sin presionarme. La garantía que ofrecen me da mucha tranquilidad."
+                <strong>Sofía R., Estudiante de Ingeniería Informática.</strong>
+            </div>
+        </section>
+
+        <!-- 6. OFERTA ESPECIAL -->
+        <section class="offer-section">
+            <div class="offer-card-15">
+                <span class="offer-label-15">— OFERTA ESPECIAL</span>
+                <h4>¡Combo de Regreso a Clases!</h4>
+                <p>20% de descuento y envío gratis a todo el país al comprar tu laptop para estudiantes.</p>
+                <div class="offer-badge-15">CUPOS LIMITADOS</div>
+                <div class="offer-number-15">
+                    <span>20%</span>
+                    <span>DE DESCUENTO</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SECCIÓN CTA / CHAT -->
+        <section class="cta-chat-section">
+            <h3>¡Obtén la tuya en un solo clic!</h3>
+            <p>Te contactamos al instante por WhatsApp — sin complicaciones ni formularios.</p>
+            <div class="chat-mockup">
+                <div class="chat-header">
+                    <span class="chat-dot"></span> TechStudent El Salvador
+                </div>
+                <div class="chat-bubble white">Hola, vi la oferta del 20% de descuento en su página. ¿Aplica para todas las laptops para estudiantes? 💻</div>
+                <div class="chat-bubble green">¡Hola! Sí, aplica para todos los modelos universitarios. ¿Para qué carrera necesitas el equipo?</div>
+                <div class="chat-bubble white">Ingeniería en Sistemas. ¿Podrían entregarme a mi domicilio hoy? 🚛</div>
+            </div>
+            
+            <a href="https://wa.me/50374405490" class="btn-whatsapp cta-chat-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+            </a>
+        </section>
+
+        <footer>
+            <p>TechStudent - La mejor tecnología para tu futuro académico. 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
